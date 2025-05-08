@@ -292,6 +292,12 @@ public:
     HasCalculatedStackSizeSVE = true;
   }
 
+  bool hasCalculatedStackSizeSVE() const { return HasCalculatedStackSizeSVE; }
+
+  bool hasSVEStackSize() const {
+    return getStackSizeZPR() > 0 || getStackSizePPR() > 0;
+  }
+
   uint64_t getStackSizeZPR() const {
     assert(hasCalculatedStackSizeSVE());
     return StackSizeZPR;
@@ -299,12 +305,6 @@ public:
   uint64_t getStackSizePPR() const {
     assert(hasCalculatedStackSizeSVE());
     return StackSizePPR;
-  }
-
-  bool hasCalculatedStackSizeSVE() const { return HasCalculatedStackSizeSVE; }
-
-  bool hasSVEStackSize() const {
-    return getStackSizeZPR() > 0 || getStackSizePPR() > 0;
   }
 
   bool hasStackFrame() const { return HasStackFrame; }
